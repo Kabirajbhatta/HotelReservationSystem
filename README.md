@@ -25,3 +25,11 @@ dotnet run
 ### Change 1: Reservation confirmation numbers
 
 Each reservation now receives a unique number beginning at 1001. The program displays the number when the booking is confirmed and includes it in the final summary.
+
+### Change 2: Booking statistics
+
+The final report now displays the total number of reservations, total revenue, and average charge. These figures give the hotel a clearer overview of the session's bookings.
+
+## What I learned
+
+This activity showed how Git records a project over time. `git status` identifies the files changed before a commit, and separate commits make each improvement easy to review. Building and running the application after every change helps catch problems before uploading. Pushing the `main` branch publishes both the current files and the full development history to GitHub.

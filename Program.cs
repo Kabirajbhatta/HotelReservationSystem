@@ -90,9 +90,12 @@ class Program
 
         Customer highest = customers[0];
         Customer lowest = customers[0];
+        double totalRevenue = 0;
 
         foreach (Customer c in customers)
         {
+            totalRevenue += c.Cost;
+
             if (c.Cost > highest.Cost)
                 highest = c;
 
@@ -105,6 +108,13 @@ class Program
 
         Console.WriteLine("Customer spending the least is " +
             lowest.Name + " $" + lowest.Cost.ToString("F2"));
+
+        double averageCharge = totalRevenue / customers.Count;
+
+        Console.WriteLine("\n--- Booking Statistics ---");
+        Console.WriteLine("Total reservations: " + customers.Count);
+        Console.WriteLine("Total revenue: $" + totalRevenue.ToString("F2"));
+        Console.WriteLine("Average charge: $" + averageCharge.ToString("F2"));
     }
 
     static double CalculateCost(int nights, string roomService)
