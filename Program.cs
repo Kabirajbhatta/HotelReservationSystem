@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 class Customer
 {
+    public int ReservationNumber;
     public string Name = "";
     public int Nights;
     public string RoomService = "";
@@ -17,10 +18,12 @@ class Program
         Console.WriteLine("Welcome to Sydney Hotel");
 
         List<Customer> customers = new List<Customer>();
+        int nextReservationNumber = 1001;
 
         while (true)
         {
             Customer customer = new Customer();
+            customer.ReservationNumber = nextReservationNumber++;
 
             // Validate customer name
             Console.WriteLine("Enter Customer Name:");
@@ -56,6 +59,9 @@ class Program
 
             customers.Add(customer);
 
+            Console.WriteLine("Reservation #" + customer.ReservationNumber +
+                " confirmed for " + customer.Name + ".");
+
             Console.WriteLine("Total price for " + customer.Name +
                 " is $" + customer.Cost.ToString("F2"));
 
@@ -74,6 +80,7 @@ class Program
 
         foreach (Customer c in customers)
         {
+            Console.WriteLine("Reservation #: " + c.ReservationNumber);
             Console.WriteLine("Name: " + c.Name);
             Console.WriteLine("Nights: " + c.Nights);
             Console.WriteLine("Room Service: " + c.RoomService);
